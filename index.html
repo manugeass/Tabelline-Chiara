@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Tabelline di Chiara ✨</title>
+  <meta name="description" content="Impara le tabelline divertendoti con 11 attività interattive!">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background particles -->
+  <div id="bg-shapes" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <button id="nav-home" class="nav-btn" onclick="App.goHome()">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <div id="nav-title" class="nav-title">Le Tabelline di Chiara</div>
+    <div class="nav-right">
+      <button id="dark-mode-toggle" class="nav-dm-btn" onclick="App.toggleDarkMode()" title="Tema scuro/chiaro">🌙</button>
+      <div id="nav-level" class="nav-level">
+        <span class="level-badge" id="level-badge">Lv.1</span>
+        <div class="xp-bar-mini"><div class="xp-bar-fill-mini" id="xp-bar-mini"></div></div>
+      </div>
+      <div id="nav-coins" class="nav-coins">
+        <span class="nav-icon">💵</span>
+        <span id="total-coins">0</span>
+      </div>
+      <div id="nav-score" class="nav-score">
+        <span class="nav-icon">⭐</span>
+        <span id="total-stars">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home Page -->
+  <section id="home-view" class="view active">
+    <div class="hero">
+      <div class="hero-emoji">🦋</div>
+      <h1>Ciao <span id="home-avatar"></span> <span class="gradient-text">Chiara</span>! ✨</h1>
+      <p class="hero-subtitle">Scegli un'attività e divertiti con le tabelline!</p>
+      <div id="level-display" class="level-display">
+        <div class="level-info">
+          <span class="level-title" id="level-title">🌟 Livello 1 — Principiante</span>
+          <div class="xp-bar"><div class="xp-bar-fill" id="xp-bar-fill"></div></div>
+          <span class="xp-text" id="xp-text">0 / 50 XP</span>
+        </div>
+      </div>
+    </div>
+    <div class="home-nav-buttons">
+      <button class="home-nav-btn" id="btn-show-trophies" onclick="App.toggleTrophies()">
+        <span>🏅</span> Trofei
+      </button>
+      <button class="home-nav-btn" id="btn-show-stats" onclick="App.toggleStats()">
+        <span>📊</span> Statistiche
+      </button>
+      <button class="home-nav-btn" id="btn-show-shop" onclick="App.openShop()">
+        <span>🏪</span> Negozio
+      </button>
+    </div>
+    <div id="home-trophies-section" class="home-trophies-section" style="display:none"></div>
+    <div id="home-stats-section" class="home-stats-section" style="display:none"></div>
+    <div id="activities-grid" class="activities-grid"></div>
+    <footer class="site-footer">
+      <p>Creata dal tuo fratellone <span class="footer-name">Manuel</span> ❤️</p>
+      <button class="btn-reset-data" onclick="App.resetData()">Reset Progressi</button>
+    </footer>
+  </section>
+
+  <!-- Activity View -->
+  <section id="activity-view" class="view">
+    <div id="activity-header" class="activity-header">
+      <h2 id="activity-title"></h2>
+      <div id="table-selector" class="table-selector">
+        <span class="selector-label">Tabellina:</span>
+        <div id="table-buttons" class="table-buttons"></div>
+      </div>
+    </div>
+    <div id="activity-container" class="activity-container"></div>
+  </section>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="modal" style="display:none">
+    <div class="modal-content success-content">
+      <div class="success-emoji">🎉</div>
+      <h2 id="success-title">Bravissima!</h2>
+      <p id="success-message"></p>
+      <div id="success-stars" class="success-stars"></div>
+      <div class="success-rewards">
+        <div id="success-xp" class="success-xp"></div>
+        <div id="success-coins" class="success-coins"></div>
+      </div>
+      <div id="success-levelup" class="success-levelup" style="display:none"></div>
+      <div class="success-buttons">
+        <button class="btn btn-primary" id="btn-replay" onclick="App.replayActivity()">Riprova! 🔄</button>
+        <button class="btn btn-secondary" onclick="App.closeModal(); App.goHome()">Torna alla Home 🏠</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Up Overlay -->
+  <div id="levelup-overlay" class="levelup-overlay" style="display:none">
+    <div class="levelup-content">
+      <div class="levelup-emoji">🎊</div>
+      <h2>Livello Su!</h2>
+      <div class="levelup-level" id="levelup-level-text"></div>
+      <div class="levelup-name" id="levelup-name-text"></div>
+      <button class="btn btn-primary" onclick="App.closeLevelUp()">Evviva! 🌟</button>
+    </div>
+  </div>
+
+  <!-- Achievement Unlock Overlay -->
+  <div id="achievement-overlay" class="achievement-overlay" style="display:none" onclick="App.closeAchievement()">
+    <div class="achievement-popup">
+      <div class="achievement-badge" id="achievement-emoji">🏅</div>
+      <div class="achievement-label">Obiettivo Sbloccato!</div>
+      <div class="achievement-title" id="achievement-name"></div>
+      <div class="achievement-subtitle" id="achievement-desc"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="activities.js"></script>
+</body>
+</html>
